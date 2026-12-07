@@ -47,3 +47,6 @@ microblog.log*
 # Archivos temporales de Python
 __pycache__/
 *.py[cod]
+
+# Logs temporales de CI
+flask.log

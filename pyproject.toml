@@ -43,3 +43,5 @@ include = [
 [build-system]
 requires = ["poetry-core>=2.0.0"]
 build-backend = "poetry.core.masonry.api"
+[tool.pytest.ini_options]
+python_files = ["test_*.py", "tests.py"]

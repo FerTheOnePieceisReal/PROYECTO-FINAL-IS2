@@ -38,3 +38,12 @@ nosetests.xml
 venv
 app.db
 microblog.log*
+
+# Bases de datos locales
+*.db
+
+# Selenium y pruebas
+.pytest_cache/
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]

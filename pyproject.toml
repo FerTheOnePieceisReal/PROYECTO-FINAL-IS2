@@ -33,7 +33,8 @@ dependencies = [
     "elasticsearch (==8.11.0)",
     "redis (==5.0.1)",
     "rq (==1.15.1)",
-    "selenium (==4.54.0)"
+    "selenium (==4.54.0)",
+    "email-validator (==2.1.0.post1)"
 ]
 
 [tool.poetry]

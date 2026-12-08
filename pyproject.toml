@@ -56,5 +56,6 @@ python_files = ["test_*.py", "tests.py"]
 
 [dependency-groups]
 dev = [
-    "pytest (==9.2.0)"
+    "pytest (==9.2.0)",
+    "pytest-cov (>=7.1.0,<8.0.0)"
 ]

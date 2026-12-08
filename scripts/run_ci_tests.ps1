@@ -48,8 +48,20 @@ try {
     Write-Host "Flask iniciado correctamente."
     Write-Host "Ejecutando pruebas..."
 
-    poetry run python -m pytest tests -v --junitxml=reports/resultados.xml
+    Write-Host "Ejecutando pruebas con Coverage..."
+
+poetry run coverage erase
+
+    poetry run coverage run --source=app -m pytest tests -v --junitxml=reports/resultados.xml
     $exitCode = $LASTEXITCODE
+
+    Write-Host "Generando reporte de cobertura..."
+
+    poetry run coverage xml -o coverage.xml
+
+    if ($LASTEXITCODE -ne 0) {
+        $exitCode = 1
+    }
 }
 catch {
     Write-Host "ERROR: $_"

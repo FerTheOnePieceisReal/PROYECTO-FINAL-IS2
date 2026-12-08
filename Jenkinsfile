@@ -44,6 +44,7 @@
                             -Dsonar.projectName=PROYECTO-FINAL-IS2 ^
                             -Dsonar.sources=app ^
                             -Dsonar.tests=tests ^
+                            -Dsonar.python.coverage.reportPaths=coverage.xml ^
                             -Dsonar.exclusions=**/.venv/**,**/venv/**,**/__pycache__/**,**/.git/**,**/reports/**
                         """
                     }

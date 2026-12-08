@@ -1,0 +1,4 @@
+Label,# Samples,Average,Median,90% Line,95% Line,99% Line,Min,Max,Error %,Throughput,Received KB/sec,Sent KB/sec
+HTTP Request,125,171,167,198,204,290,135,350,0.000%,11.85508,2.65,3.10
+GET - Listar usuarios,125,27,24,36,38,44,17,231,0.000%,12.04007,61.34,2.69
+TOTAL,250,99,135,188,201,231,17,350,0.000%,23.66976,62.94,5.74

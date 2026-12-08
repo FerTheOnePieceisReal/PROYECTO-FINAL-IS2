@@ -1,0 +1,332 @@
+
+openapi: 3.0.3
+
+info:
+  title: Microblog REST API
+  description: API REST para gestionar usuarios, perfiles, seguidores y autenticación de Microblog.
+  version: 1.0.0
+
+servers:
+  - url: /api
+    description: API del proyecto Microblog
+
+tags:
+  - name: Users
+    description: Gestión de usuarios y relaciones
+  - name: Authentication
+    description: Generación y revocación de tokens
+
+paths:
+  /users:
+    post:
+      tags:
+        - Users
+      summary: Crear un usuario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewUser'
+      responses:
+        '201':
+          description: Usuario creado correctamente
+          headers:
+            Location:
+              schema:
+                type: string
+              description: URL del usuario creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: Datos incompletos o duplicados
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    get:
+      tags:
+        - Users
+      summary: Listar usuarios
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+      responses:
+        '200':
+          description: Lista paginada de usuarios
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedUsers'
+        '401':
+          description: Autenticación requerida
+
+  /users/{id}:
+    parameters:
+      - $ref: '#/components/parameters/UserId'
+
+    get:
+      tags:
+        - Users
+      summary: Obtener un usuario
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Usuario encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          description: Token inválido o ausente
+        '404':
+          description: Usuario no encontrado
+
+    put:
+      tags:
+        - Users
+      summary: Actualizar el perfil propio
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUser'
+      responses:
+        '200':
+          description: Usuario actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: Nombre o correo duplicado
+        '401':
+          description: Token inválido o ausente
+        '403':
+          description: No se permite modificar otro usuario
+        '404':
+          description: Usuario no encontrado
+
+  /users/{id}/followers:
+    get:
+      tags:
+        - Users
+      summary: Obtener seguidores de un usuario
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+      responses:
+        '200':
+          description: Lista paginada de seguidores
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedUsers'
+        '401':
+          description: Autenticación requerida
+        '404':
+          description: Usuario no encontrado
+
+  /users/{id}/following:
+    get:
+      tags:
+        - Users
+      summary: Obtener usuarios seguidos
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+      responses:
+        '200':
+          description: Lista paginada de usuarios seguidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedUsers'
+        '401':
+          description: Autenticación requerida
+        '404':
+          description: Usuario no encontrado
+
+  /tokens:
+    post:
+      tags:
+        - Authentication
+      summary: Obtener token de autenticación
+      security:
+        - BasicAuth: []
+      responses:
+        '200':
+          description: Token generado correctamente
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+        '401':
+          description: Credenciales incorrectas
+
+    delete:
+      tags:
+        - Authentication
+      summary: Revocar token de autenticación
+      security:
+        - BearerAuth: []
+      responses:
+        '204':
+          description: Token revocado correctamente
+        '401':
+          description: Token inválido o ausente
+
+components:
+  securitySchemes:
+    BasicAuth:
+      type: http
+      scheme: basic
+    BearerAuth:
+      type: http
+      scheme: bearer
+
+  parameters:
+    UserId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+      description: Identificador del usuario
+
+    Page:
+      name: page
+      in: query
+      schema:
+        type: integer
+        default: 1
+        minimum: 1
+
+    PerPage:
+      name: per_page
+      in: query
+      schema:
+        type: integer
+        default: 10
+        maximum: 100
+        minimum: 1
+
+  schemas:
+    NewUser:
+      type: object
+      required:
+        - username
+        - email
+        - password
+      properties:
+        username:
+          type: string
+          maxLength: 64
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          format: password
+        about_me:
+          type: string
+
+    UpdateUser:
+      type: object
+      properties:
+        username:
+          type: string
+          maxLength: 64
+        email:
+          type: string
+          format: email
+        about_me:
+          type: string
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        last_seen:
+          type: string
+          format: date-time
+        about_me:
+          type: string
+          nullable: true
+        post_count:
+          type: integer
+        follower_count:
+          type: integer
+        following_count:
+          type: integer
+        _links:
+          type: object
+          properties:
+            self:
+              type: string
+            followers:
+              type: string
+            following:
+              type: string
+            avatar:
+              type: string
+              format: uri
+
+    PaginatedUsers:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/User'
+        _meta:
+          type: object
+          properties:
+            page:
+              type: integer
+            per_page:
+              type: integer
+            total_pages:
+              type: integer
+            total_items:
+              type: integer
+        _links:
+          type: object
+          properties:
+            self:
+              type: string
+            next:
+              type: string
+              nullable: true
+            prev:
+              type: string
+              nullable: true
+
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string

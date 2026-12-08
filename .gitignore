@@ -50,3 +50,6 @@ __pycache__/
 
 # Logs temporales de CI
 flask.log
+
+# Reportes de cobertura generados por CI
+coverage.xml

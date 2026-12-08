@@ -51,5 +51,20 @@ pipeline {
                 }
             }
         }
+
+
+        stage('Construir imagen Docker') {
+            steps {
+                bat '''
+                    where.exe docker
+                    if errorlevel 1 exit /b 1
+
+                    docker info --format "{{.ServerVersion}}"
+                    if errorlevel 1 exit /b 1
+
+                    docker build -t microblog-is2:jenkins .
+                '''
+            }
+        }
     }
 }

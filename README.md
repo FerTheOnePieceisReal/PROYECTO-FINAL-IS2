@@ -69,41 +69,23 @@ El proyecto incluye pruebas automatizadas y un proceso de integración continua 
 
 
 | Tecnología | Uso |
-
 |---|---|
-
 | Python 3.13 | Lenguaje de programación |
-
 | Flask 3 | Framework web |
-
 | Flask-SQLAlchemy | Gestión de base de datos |
-
 | SQLAlchemy | ORM |
-
 | Flask-Migrate / Alembic | Migraciones de base de datos |
-
 | Flask-Login | Gestión de sesiones |
-
 | Flask-WTF | Formularios |
-
 | Flask-Mail | Envío de correos |
-
 | Elasticsearch | Búsqueda de contenido |
-
 | Redis | Almacenamiento y conexión para tareas |
-
 | RQ | Procesamiento de tareas en segundo plano |
-
 | Selenium | Pruebas funcionales |
-
 | Pytest | Pruebas automatizadas |
-
 | Jenkins | Integración continua |
-
 | SonarQube | Análisis estático y calidad del código |
-
 | OpenAPI 3.0.3 | Documentación de la API REST |
-
 | Poetry | Gestión de dependencias |
 
 
@@ -367,23 +349,14 @@ El proyecto proporciona una API REST bajo el prefijo:
 
 
 | Método | Endpoint | Descripción |
-
 |---|---|---|
-
 | POST | `/api/users` | Registrar un usuario |
-
 | GET | `/api/users` | Listar usuarios con paginación |
-
 | GET | `/api/users/{id}` | Consultar un usuario |
-
 | PUT | `/api/users/{id}` | Actualizar el perfil propio |
-
 | GET | `/api/users/{id}/followers` | Consultar seguidores |
-
 | GET | `/api/users/{id}/following` | Consultar usuarios seguidos |
-
 | POST | `/api/tokens` | Obtener un token de autenticación |
-
 | DELETE | `/api/tokens` | Revocar el token |
 
 
@@ -433,15 +406,10 @@ El proyecto cuenta con diferentes niveles de pruebas:
 
 
 | Tipo de prueba | Ubicación |
-
 |---|---|
-
 | Unitarias | `tests/unit/` |
-
 | Integración | `tests/integration/` |
-
 | Funcionales | `tests/functional/` |
-
 | API | `tests/api/` |
 
 

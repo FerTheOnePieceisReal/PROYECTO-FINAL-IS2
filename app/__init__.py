@@ -94,6 +94,13 @@ def create_app(config_class=Config):
         app.logger.setLevel(logging.INFO)
         app.logger.info('Microblog startup')
 
+    @app.after_request
+    def add_security_headers(response):
+        response.headers.setdefault(
+            'X-Content-Type-Options', 'nosniff'
+        )
+        return response
+
     return app
 
 

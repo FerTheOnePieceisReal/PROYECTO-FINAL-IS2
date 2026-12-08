@@ -24,11 +24,14 @@ def test_login_exitoso(driver):
     driver.find_element(By.ID, "password").send_keys("test1234")
     driver.find_element(By.ID, "submit").click()
 
-    mensaje = WebDriverWait(driver, 10).until(
-        EC.visibility_of_element_located((By.TAG_NAME, "h1"))
+    mensaje_correcto = WebDriverWait(driver, 15).until(
+        EC.text_to_be_present_in_element(
+            (By.TAG_NAME, "h1"),
+            "Hi, selenium_test!"
+        )
     )
 
-    assert "Hi, selenium_test!" in mensaje.text
+    assert mensaje_correcto
 
 
 def test_login_contrasena_incorrecta(driver):
@@ -43,3 +46,4 @@ def test_login_contrasena_incorrecta(driver):
     )
 
     assert "Invalid username or password" in mensaje.text
+

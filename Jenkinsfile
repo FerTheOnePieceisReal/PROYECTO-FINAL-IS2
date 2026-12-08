@@ -66,5 +66,25 @@ pipeline {
                 '''
             }
         }
+        stage('Desplegar con Docker') {
+            steps {
+                bat '''
+                    docker rm -f microblog-is2-jenkins >NUL 2>&1
+
+                    docker volume create microblog-is2-jenkins-data
+                    if errorlevel 1 exit /b 1
+
+                    docker run -d --name microblog-is2-jenkins -p 5002:5000 -e DATABASE_URL=sqlite:////data/app.db -v microblog-is2-jenkins-data:/data microblog-is2:jenkins
+                    if errorlevel 1 exit /b 1
+                '''
+
+                bat '''
+                    powershell -NoProfile -Command "$ok=$false; for ($i=0; $i -lt 12; $i++) { try { $r=Invoke-WebRequest http://localhost:5002 -UseBasicParsing; if ($r.StatusCode -eq 200) { $ok=$true; break } } catch {}; Start-Sleep -Seconds 5 }; if (-not $ok) { docker logs microblog-is2-jenkins; exit 1 }"
+                '''
+            }
+        }
+
+
+
     }
 }

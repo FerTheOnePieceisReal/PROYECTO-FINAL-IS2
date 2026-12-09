@@ -110,9 +110,14 @@ pipeline {
                 bat '''
                     if not exist reports\\security mkdir reports\\security
 
-                    "C:\\Program Files\\ZAP\\Zed Attack Proxy\\zap.bat" -cmd -dir "C:\\Users\\LUCIANA\\ZAP-Jenkins" -port 8091 -autorun "%WORKSPACE%\\zap-automation.yaml"
+                    pushd "C:\\Program Files\\ZAP\\Zed Attack Proxy"
 
-                    if errorlevel 1 exit /b 1
+                    call zap.bat -cmd -dir "C:\\Users\\LUCIANA\\ZAP-Jenkins" -port 8091 -autorun "%WORKSPACE%\\zap-automation.yaml"
+
+                    set "ZAP_EXIT=%ERRORLEVEL%"
+                    popd
+
+                    if not "%ZAP_EXIT%"=="0" exit /b %ZAP_EXIT%
                 '''
             }
             post {

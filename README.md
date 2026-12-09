@@ -347,6 +347,21 @@ El diagrama de casos de uso presenta las funcionalidades disponibles para los vi
 
 ![Diagrama de casos de uso](docs/diagramas/casos_uso.png)
 
+
+## 10. Arquitectura del sistema
+
+Microblog utiliza una arquitectura modular basada en Flask Blueprints, con separación de responsabilidades entre presentación, servicios, modelos y persistencia.
+
+La aplicación integra servicios externos para búsqueda, procesamiento de tareas y envío de correos. Además, utiliza herramientas de integración continua para automatizar pruebas, análisis de calidad, rendimiento y seguridad.
+
+La organización toma como referencia principios de separación de responsabilidades de Clean Architecture, aunque no implementa estrictamente todas sus capas.
+
+### Diagrama de arquitectura
+
+![Diagrama de arquitectura de Microblog](docs/diagramas/arquitectura.png)
+
+
+
 ## 8. API REST
 
 

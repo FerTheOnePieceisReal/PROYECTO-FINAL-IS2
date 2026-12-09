@@ -1,0 +1,63 @@
+@startuml
+top to bottom direction
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+package "Presentación" {
+    component "Interfaz web\nFlask" as Web
+    component "Módulo main\nRutas y formularios" as Main
+    component "Módulo auth\nAutenticación" as Auth
+    component "Módulo errors\nManejo de errores" as Errors
+    component "API REST\nUsuarios, tokens y auth" as API
+}
+
+package "Aplicación y servicios" {
+    component "NotificationService" as NotificationService
+    component "UserTokenService" as UserTokenService
+    component "Procesamiento de tareas\nRQ" as Tasks
+}
+
+package "Dominio y persistencia" {
+    component "Modelos\nUser, Post, Message,\nNotification y Task" as Models
+    database "Base de datos\nSQLAlchemy" as DB
+}
+
+package "Infraestructura externa" {
+    component "Redis" as Redis
+    component "Elasticsearch" as ES
+    component "Servicio de correo\nSMTP" as SMTP
+}
+
+package "Integración continua y calidad" {
+    component "Jenkins" as Jenkins
+    component "SonarQube" as Sonar
+    component "Docker" as Docker
+    component "JMeter" as JMeter
+    component "OWASP ZAP" as ZAP
+}
+
+Web --> Main
+Web --> Auth
+Web --> Errors
+Web --> API
+
+Main --> NotificationService
+Main --> Tasks
+Auth --> UserTokenService
+API --> UserTokenService
+API --> Models
+NotificationService --> Models
+UserTokenService --> Models
+Tasks --> Models
+
+Models --> DB
+Tasks --> Redis
+Main --> ES
+Auth --> SMTP
+
+Jenkins --> Sonar
+Jenkins --> Docker
+Jenkins --> JMeter
+Jenkins --> ZAP
+
+@enduml

@@ -84,7 +84,26 @@ pipeline {
             }
         }
 
+        stage('Pruebas de rendimiento con JMeter') {
+            steps {
+                withCredentials([string(credentialsId: 'jmeter-basic-auth', variable: 'JMETER_BASIC_AUTH')]) {
+                    bat '''
+                        if not exist reports\\performance mkdir reports\\performance
 
+                        "C:\\Users\\LUCIANA\\Downloads\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat" -n -t jmeter_ci.jmx -Jsut_basic_auth=%JMETER_BASIC_AUTH% -l reports\\performance\\jmeter_ci_results.jtl -j reports\\performance\\jmeter_ci.log
+
+                        if errorlevel 1 exit /b 1
+
+                        powershell -NoProfile -Command "$rows=Import-Csv 'reports/performance/jmeter_ci_results.jtl'; if (-not $rows -or @($rows | Where-Object { $_.success -ne 'true' }).Count -gt 0) { Write-Error 'JMeter detectó solicitudes fallidas'; exit 1 }"
+                    '''
+                }
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'reports/performance/jmeter_ci_results.jtl,reports/performance/jmeter_ci.log', allowEmptyArchive: true
+                }
+            }
+        }
 
     }
 }

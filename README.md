@@ -327,6 +327,19 @@ PROYECTO-FINAL-IS2/
 ```
 
 
+## 8. Modelo de dominio
+
+El modelo de dominio de Microblog está compuesto por cinco entidades principales: User, Post, Message, Notification y Task.
+
+Estas entidades representan la gestión de usuarios, publicaciones, comunicación privada, notificaciones y procesamiento de tareas en segundo plano.
+
+La relación de seguimiento entre usuarios se implementa mediante una tabla intermedia denominada `followers`.
+
+### Diagrama de clases
+
+![Diagrama de clases del dominio](docs/diagramas/modelo_dominio.png)
+
+
 
 ## 8. API REST
 

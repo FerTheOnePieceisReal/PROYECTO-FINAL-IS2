@@ -1,0 +1,52 @@
+
+classDiagram
+    class User {
+        +int id
+        +String username
+        +String email
+        +String password_hash
+        +String about_me
+        +datetime last_seen
+        +datetime last_message_read_time
+        +String token
+        +datetime token_expiration
+    }
+
+    class Post {
+        +int id
+        +String body
+        +datetime timestamp
+        +int user_id
+        +String language
+    }
+
+    class Message {
+        +int id
+        +int sender_id
+        +int recipient_id
+        +String body
+        +datetime timestamp
+    }
+
+    class Notification {
+        +int id
+        +String name
+        +int user_id
+        +float timestamp
+        +String payload_json
+    }
+
+    class Task {
+        +String id
+        +String name
+        +String description
+        +int user_id
+        +bool complete
+    }
+
+    User "1" --> "0..*" Post : publica
+    User "1" --> "0..*" Message : envia
+    User "1" --> "0..*" Message : recibe
+    User "1" --> "0..*" Notification : recibe
+    User "1" --> "0..*" Task : ejecuta
+    User "0..*" --> "0..*" User : sigue

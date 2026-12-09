@@ -105,5 +105,21 @@ pipeline {
             }
         }
 
+        stage('Analisis de seguridad con OWASP ZAP') {
+            steps {
+                bat '''
+                    if not exist reports\\security mkdir reports\\security
+
+                    "C:\\Program Files\\ZAP\\Zed Attack Proxy\\zap.bat" -cmd -dir "C:\\Users\\LUCIANA\\ZAP-Jenkins" -port 8091 -autorun "%WORKSPACE%\\zap-automation.yaml"
+
+                    if errorlevel 1 exit /b 1
+                '''
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'reports/security/zap-jenkins-baseline.html', allowEmptyArchive: true
+                }
+            }
+        }
     }
 }

@@ -361,6 +361,20 @@ La organización toma como referencia principios de separación de responsabilid
 ![Diagrama de arquitectura de Microblog](docs/diagramas/arquitectura.png)
 
 
+## 11. Organización de paquetes y módulos
+
+El proyecto está organizado en paquetes que separan las funcionalidades principales de la aplicación. Cada módulo utiliza Flask Blueprints para organizar sus rutas y responsabilidades.
+
+- `main`: página principal, publicaciones, perfiles y funcionalidades sociales.
+- `auth`: registro, inicio de sesión y recuperación de contraseñas.
+- `api`: servicios REST de usuarios, autenticación y tokens.
+- `errors`: gestión de errores.
+- `services`: lógica reutilizable para notificaciones y tokens.
+- `models.py`: entidades y relaciones de la base de datos.
+
+### Diagrama de paquetes
+
+![Diagrama de paquetes de Microblog](docs/diagramas/paquetes.png)
 
 ## 8. API REST
 

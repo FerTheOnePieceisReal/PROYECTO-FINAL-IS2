@@ -1,0 +1,54 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+left to right direction
+
+package "app" {
+    package "main" {
+        [routes.py]
+        [forms.py]
+    }
+
+    package "auth" {
+        [routes.py]
+        [forms.py]
+        [email.py]
+    }
+
+    package "api" {
+        [users.py]
+        [tokens.py]
+        [auth.py]
+        [errors.py]
+    }
+
+    package "errors" {
+        [handlers.py]
+    }
+
+    package "services" {
+        [notification_service.py]
+        [user_token_service.py]
+    }
+
+    package "Dominio y persistencia" {
+        [models.py]
+    }
+
+    package "Infraestructura" {
+        [__init__.py]
+        [tasks.py]
+        [search.py]
+    }
+}
+
+main ..> services
+main ..> "Dominio y persistencia"
+auth ..> services
+auth ..> "Dominio y persistencia"
+api ..> services
+api ..> "Dominio y persistencia"
+services ..> "Dominio y persistencia"
+"Infraestructura" ..> "Dominio y persistencia"
+
+@enduml

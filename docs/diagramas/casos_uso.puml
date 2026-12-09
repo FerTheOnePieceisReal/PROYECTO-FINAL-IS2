@@ -1,0 +1,52 @@
+
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Visitante" as Visitante
+actor "Usuario autenticado" as Usuario
+
+rectangle "Microblog" {
+    usecase "Registrarse" as UC1
+    usecase "Iniciar sesión" as UC2
+    usecase "Solicitar recuperación\nde contraseña" as UC3
+    usecase "Restablecer contraseña" as UC4
+    usecase "Cerrar sesión" as UC5
+
+    usecase "Consultar publicaciones\ndel inicio" as UC6
+    usecase "Crear publicación" as UC7
+    usecase "Explorar publicaciones" as UC8
+    usecase "Buscar publicaciones" as UC9
+    usecase "Consultar perfil" as UC10
+    usecase "Editar perfil" as UC11
+    usecase "Seguir usuario" as UC12
+    usecase "Dejar de seguir usuario" as UC13
+    usecase "Traducir contenido" as UC14
+    usecase "Enviar mensaje privado" as UC15
+    usecase "Consultar mensajes" as UC16
+    usecase "Consultar notificaciones" as UC17
+    usecase "Exportar publicaciones" as UC18
+}
+
+Visitante --> UC1
+Visitante --> UC2
+Visitante --> UC3
+Visitante --> UC4
+
+Usuario --> UC5
+Usuario --> UC6
+Usuario --> UC7
+Usuario --> UC8
+Usuario --> UC9
+Usuario --> UC10
+Usuario --> UC11
+Usuario --> UC12
+Usuario --> UC13
+Usuario --> UC14
+Usuario --> UC15
+Usuario --> UC16
+Usuario --> UC17
+Usuario --> UC18
+
+@enduml

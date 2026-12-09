@@ -341,6 +341,12 @@ La relación de seguimiento entre usuarios se implementa mediante una tabla inte
 
 
 
+## 9. Casos de uso
+
+El diagrama de casos de uso presenta las funcionalidades disponibles para los visitantes y los usuarios autenticados de Microblog.
+
+![Diagrama de casos de uso](docs/diagramas/casos_uso.png)
+
 ## 8. API REST
 
 
